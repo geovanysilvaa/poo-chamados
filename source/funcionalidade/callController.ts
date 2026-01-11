@@ -26,7 +26,7 @@ export class CallController implements ICallController{
      */
     abrirChamado(nome: string, descricao: string): boolean {
         let novoChamado : Chamado;
-        novoChamado = new Chamado(false,nome,descricao);
+        novoChamado = new Chamado(0,false,nome,descricao);
         return this.callRepository.criarNovoChamado(novoChamado);
     }
 

@@ -3,6 +3,7 @@
  * Contém o status atual (atendido ou não), o nome do solicitante e a descrição do problema.
  */
 export class Chamado{
+    id:number;
     status:boolean;
     solicitante:string;
     descricao:string;
@@ -13,7 +14,8 @@ export class Chamado{
      * @param solicitante nome da pessoa que abriu o chamado
      * @param descricao descrição do problema reportado
      */
-    constructor(status:boolean,solicitante:string,descricao:string){
+    constructor(id:number,status:boolean,solicitante:string,descricao:string){
+        this.id = id;
         this.status = status;
         this.solicitante = solicitante;
         this.descricao = descricao;
