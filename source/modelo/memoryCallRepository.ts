@@ -7,14 +7,22 @@ import { ICallRepository } from "./iCallRepository";
  * Observação: Esta classe está propositalmente incompleta para ser finalizada pelos alunos.
  */
 export class MemoryCallRepository implements ICallRepository{
-    
+    private chamados: Chamado[] = [];
+    private id:number = 1;
     /**
      * Cria e armazena um novo chamado na coleção em memória.
      * @param chamado instância a ser adicionada
      * @returns true se adicionado com sucesso, false caso contrário
      */
     criarNovoChamado(chamado: Chamado): boolean {
-        throw new Error("Method not implemented.");
+        /**
+        * Novo codigo emplemtado
+        */
+       chamado.id = this.id;
+       this.id = this.id + 1;
+
+        this.chamados.push(chamado);
+        return true;
     }
     /**
      * Atualiza um chamado existente na coleção em memória.
@@ -23,14 +31,22 @@ export class MemoryCallRepository implements ICallRepository{
      * @returns true se atualizado com sucesso, false caso contrário
      */
     atualizarChamado(chamado: Chamado): boolean {
-        throw new Error("Method not implemented.");
+        /**
+        * Novo codigo emplementado
+        */
+        let existe = this.chamados.findIndex(i=> i.id == chamado.id);
+        if(existe === -1){
+            return false;
+        }
+        this.chamados[existe] = chamado;
+        return true;
     }
     /**
      * Retorna todos os chamados armazenados atualmente na coleção em memória.
      * @returns lista de chamados
      */
     listarChamados(): Array<Chamado> {
-        throw new Error("Method not implemented.");
+         return [...this.chamados];
     }
 
 }
